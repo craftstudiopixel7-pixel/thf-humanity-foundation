@@ -269,6 +269,15 @@ footer{padding-top:70px}
 .badge-soon{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:20px;background:#fff4d6;color:#7a5a00;font-size:.78rem;font-weight:600}
 .admin-main .card p{color:var(--muted);font-size:.93rem}
 .admin-main .card .btn{margin-top:14px}
+/* ===== MODULE FORMS ===== */
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.mod-form{display:block}
+.mod-form .field{margin-bottom:0}
+.mod-form textarea{width:100%;padding:12px 14px;border:1.5px solid #d3dbd6;border-radius:12px;font:inherit}
+.mod-form .form-foot{margin-top:18px}
+.form-box{padding:24px;margin-bottom:0}
+.form-box .table-head{padding:0 0 16px;border-bottom:0}
+.mrow td{font-size:.92rem}
 </style>
 </head>
 <body>
@@ -997,7 +1006,12 @@ async function initAdmin(){
   showAdminPanel();
 }
 function showAdminGate(){ $('#adminGate').classList.remove('hidden'); $('#adminPanel').classList.add('hidden'); }
-function showAdminPanel(){ $('#adminGate').classList.add('hidden'); $('#adminPanel').classList.remove('hidden'); loadAdminData(); }
+function showAdminPanel(){
+  $('#adminGate').classList.add('hidden');
+  $('#adminPanel').classList.remove('hidden');
+  loadAdminData();
+  Object.keys(MODULES).forEach(renderModule);
+}
 
 $('#adminLoginForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -1119,6 +1133,156 @@ document.addEventListener('click', e => {
   if(!x) return;
   const rows = Object.entries(x).filter(([k]) => k !== 'id').map(([k,val]) => `<p style="margin:6px 0"><b>${esc(k.replace(/_/g,' '))}:</b> ${esc(val)}</p>`).join('');
   openModal(`<h3>Details</h3>${rows}`);
+});
+
+/* ===================== 10b. MODULE ENGINE (real records, admin only) ===================== */
+const TEHSILS = ['Tehsil Layyah','Tehsil Karor Lal Esan','Tehsil Choubara','Other'];
+const MODULES = {
+  ben:{table:'beneficiaries', title:'Beneficiary Management', desc:'Families and individuals who receive approved support.',
+    fields:[{k:'full_name',l:'Full name',req:1},{k:'phone',l:'Phone',type:'tel',req:1},{k:'tehsil',l:'Tehsil',sel:TEHSILS,req:1},{k:'household_size',l:'Household size',type:'number'}],
+    cols:[['full_name','Name'],['phone','Phone'],['tehsil','Tehsil'],['household_size','Household']]},
+  don:{table:'donors', title:'Donor Management', desc:'Donor profiles and contact details.',
+    fields:[{k:'full_name',l:'Donor name',req:1},{k:'phone',l:'Phone',type:'tel'},{k:'email',l:'Email',type:'email'},{k:'notes',l:'Notes',area:1}],
+    cols:[['full_name','Name'],['phone','Phone'],['email','Email']]},
+  proj:{table:'projects', title:'Project Management', desc:'Welfare projects and their status.',
+    fields:[{k:'title',l:'Project title',req:1},{k:'tehsil',l:'Tehsil',sel:TEHSILS},{k:'status',l:'Status',sel:['planned','active','completed'],req:1},{k:'budget',l:'Budget (PKR)',type:'number'},{k:'description',l:'Description',area:1}],
+    cols:[['title','Project'],['tehsil','Tehsil'],['status','Status'],['budget','Budget']]},
+  fin:{table:'ledger_entries', title:'Financial Management', desc:'Verified income and expense entries.', totals:1,
+    fields:[{k:'entry_type',l:'Type',sel:['income','expense'],req:1},{k:'amount',l:'Amount (PKR)',type:'number',req:1},{k:'category',l:'Category',req:1},{k:'entry_date',l:'Date',type:'date',req:1},{k:'reference',l:'Receipt / reference'},{k:'note',l:'Note',area:1}],
+    cols:[['entry_date','Date'],['entry_type','Type'],['category','Category'],['amount','Amount'],['reference','Reference']]},
+  staff:{table:'staff', title:'Staff & Volunteer Management', desc:'Team roles and volunteer assignments.',
+    fields:[{k:'full_name',l:'Name',req:1},{k:'role',l:'Role',sel:['Founder','Chairperson','General Secretary','Finance Coordinator','Volunteer Coordinator','Volunteer'],req:1},{k:'phone',l:'Phone',type:'tel'},{k:'tehsil',l:'Tehsil',sel:TEHSILS}],
+    cols:[['full_name','Name'],['role','Role'],['phone','Phone'],['tehsil','Tehsil']]},
+  cms:{table:'site_content', title:'Website Content Management', desc:'Text shown on the public website. Use keys like home_hero or about_story.',
+    fields:[{k:'content_key',l:'Content key',req:1},{k:'title',l:'Title'},{k:'body',l:'Text',area:1,req:1}],
+    cols:[['content_key','Key'],['title','Title'],['body','Text']]}
+};
+const modData = {};
+
+function fieldHTML(f){
+  let input;
+  const req = f.req ? 'required' : '';
+  if(f.sel) input = `<select name="${f.k}" ${req}><option value="">Select</option>${f.sel.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  else if(f.area) input = `<textarea name="${f.k}" rows="2" ${req}></textarea>`;
+  else input = `<input name="${f.k}" type="${f.type || 'text'}" ${req}>`;
+  return `<div class="field"><label>${esc(f.l)}${f.req ? ' *' : ''}</label>${input}</div>`;
+}
+
+function renderModule(key){
+  const m = MODULES[key], tab = $('#tab-' + key);
+  if(!tab) return;
+  tab.innerHTML = `
+    <div class="mod-head"><h2>${m.title}</h2><p>${m.desc}</p></div>
+    <div class="stats" id="ms-${key}"></div>
+    <div class="table-box form-box">
+      <div class="table-head"><strong>Add new record</strong><span class="chip" id="mc-${key}">Loading…</span></div>
+      <form class="mod-form" data-mod="${key}" novalidate>
+        <div class="mod-grid">${m.fields.map(fieldHTML).join('')}</div>
+        <div class="form-foot"><button class="btn" type="submit">Save record</button></div>
+      </form>
+    </div>
+    <div class="table-box" style="margin-top:22px">
+      <div class="table-head"><strong>Records</strong>
+        <div class="tools"><input type="search" placeholder="Search…" data-msearch="${key}"><button class="btn btn-ghost btn-sm" data-export-mod="${key}">⬇ Excel (CSV)</button></div>
+      </div>
+      <div style="overflow:auto"><table><thead><tr>${m.cols.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead>
+        <tbody id="mb-${key}"><tr><td colspan="${m.cols.length + 1}"><div class="skeleton"></div></td></tr></tbody></table></div>
+    </div>`;
+  loadModule(key);
+}
+
+async function loadModule(key){
+  const m = MODULES[key], tb = $('#mb-' + key), colspan = m.cols.length + 1;
+  if(!sb){
+    tb.innerHTML = `<tr><td colspan="${colspan}" class="empty">Backend not connected. Add the Supabase URL and key to save records.</td></tr>`;
+    $('#mc-' + key).textContent = 'Backend: not connected'; $('#mc-' + key).className = 'chip warn';
+    return;
+  }
+  const { data, error } = await sb.from(m.table).select('*').order('created_at', {ascending: false});
+  if(error){
+    tb.innerHTML = `<tr><td colspan="${colspan}" class="empty">Could not load records. Check that the SQL setup was run.</td></tr>`;
+    $('#mc-' + key).textContent = 'Error'; $('#mc-' + key).className = 'chip bad';
+    return;
+  }
+  modData[key] = data;
+  $('#mc-' + key).textContent = 'Connected'; $('#mc-' + key).className = 'chip ok';
+
+  let stats = `<div class="stat"><b>${data.length}</b><span>Total records</span></div>`;
+  if(m.totals){
+    const sum = t => data.filter(x => x.entry_type === t).reduce((a, x) => a + Number(x.amount || 0), 0);
+    const inc = sum('income'), exp = sum('expense');
+    stats = `<div class="stat"><b>${inc.toLocaleString()}</b><span>Income (PKR)</span></div>
+             <div class="stat"><b>${exp.toLocaleString()}</b><span>Expenses (PKR)</span></div>
+             <div class="stat"><b>${(inc - exp).toLocaleString()}</b><span>Balance (PKR)</span></div>`;
+  }
+  $('#ms-' + key).innerHTML = stats;
+
+  tb.innerHTML = data.length
+    ? data.map(x => `<tr class="mrow">${m.cols.map(c => `<td>${esc(x[c[0]])}</td>`).join('')}
+        <td><button class="btn btn-danger btn-sm" data-del="${key}" data-id="${esc(x.id)}">Delete</button></td></tr>`).join('')
+    : `<tr><td colspan="${colspan}" class="empty">No records yet. Add the first one above.</td></tr>`;
+}
+
+/* Save a new record */
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('.mod-form');
+  if(!f) return;
+  e.preventDefault();
+  const key = f.dataset.mod, m = MODULES[key];
+  const row = {};
+  let ok = true;
+  m.fields.forEach(fd => {
+    const el = f.querySelector(`[name="${fd.k}"]`);
+    const v = el.value.trim();
+    const bad = fd.req && !v;
+    el.classList.toggle('invalid', !!bad);
+    if(bad) ok = false;
+    if(v) row[fd.k] = fd.type === 'number' ? Number(v) : v;
+  });
+  if(!ok) return toast('Please fill the required fields.', 'bad');
+  if(!sb) return toast('Backend not connected yet.', 'bad');
+  const btn = f.querySelector('button[type=submit]');
+  btn.disabled = true;
+  const { error } = await sb.from(m.table).insert(row);
+  btn.disabled = false;
+  if(error) return toast('Could not save: ' + error.message, 'bad');
+  f.reset();
+  toast('Record saved.');
+  loadModule(key);
+});
+
+/* Delete a record */
+document.addEventListener('click', async e => {
+  const d = e.target.closest('[data-del]');
+  if(!d || !sb) return;
+  if(!confirm('Delete this record? This cannot be undone.')) return;
+  const { error } = await sb.from(MODULES[d.dataset.del].table).delete().eq('id', d.dataset.id);
+  if(error) return toast('Could not delete: ' + error.message, 'bad');
+  toast('Record deleted.');
+  loadModule(d.dataset.del);
+});
+
+/* Search inside a module table */
+document.addEventListener('input', e => {
+  const k = e.target.dataset.msearch;
+  if(!k) return;
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll(`#mb-${k} tr`).forEach(tr => tr.classList.toggle('hidden', !tr.textContent.toLowerCase().includes(q)));
+});
+
+/* Export a module as CSV (opens in Excel) */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-export-mod]');
+  if(!b) return;
+  const list = modData[b.dataset.exportMod] || [];
+  if(!list.length) return toast('Nothing to export yet.', 'bad');
+  const cols = Object.keys(list[0]).filter(c => c !== 'id');
+  const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [cols.join(','), ...list.map(x => cols.map(c => cell(x[c])).join(','))].join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+  a.download = b.dataset.exportMod + '.csv';
+  a.click();
 });
 
 /* ===================== 11. BOOT ===================== */
