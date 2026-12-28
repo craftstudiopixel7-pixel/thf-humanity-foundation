@@ -538,8 +538,8 @@ footer p{opacity:.85;margin-bottom:6px;font-size:.93rem}
    Paste your Project URL and anon (public) key here.
    NEVER put the service_role key in this file.
    ===================================================================== */
-const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://zefwqylyztyslhxsjmuq.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_Q-lfGe_Eyb21tnwKPurDlw_tvFHCnvV';
 const CONFIGURED = !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_') && !!window.supabase;
 const sb = CONFIGURED ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
