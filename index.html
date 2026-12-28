@@ -261,6 +261,14 @@ footer{padding-top:70px}
 .tools select{width:auto;padding:9px 12px;border-radius:10px}
 .tools input{max-width:240px;padding:9px 13px}
 @media(max-width:820px){.bar-row{grid-template-columns:80px 1fr 30px}}
+/* ===== ADMIN MODULES ===== */
+.admin-side button{font-size:.92rem;line-height:1.35}
+.mod-head{margin-bottom:22px}
+.mod-head h2{font-size:1.7rem;margin-bottom:4px}
+.mod-head p{color:var(--muted)}
+.badge-soon{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:20px;background:#fff4d6;color:#7a5a00;font-size:.78rem;font-weight:600}
+.admin-main .card p{color:var(--muted);font-size:.93rem}
+.admin-main .card .btn{margin-top:14px}
 </style>
 </head>
 <body>
@@ -569,9 +577,16 @@ footer{padding-top:70px}
   <div class="admin-layout hidden" id="adminPanel">
     <aside class="admin-side">
       <h3 style="color:var(--gold-light);margin-bottom:16px;font-size:1.25rem">THF Admin</h3>
-      <button class="on" data-tab="dash">📊 Dashboard</button>
-      <button data-tab="vol">🤝 Volunteers</button>
-      <button data-tab="req">🆘 Assistance</button>
+      <button class="on" data-tab="dash">1. Dashboard & Statistics</button>
+      <button data-tab="ben">2. Beneficiary Management</button>
+      <button data-tab="vol">3. Application Verification</button>
+      <button data-tab="req">3. Assistance Requests</button>
+      <button data-tab="don">4. Donor Management</button>
+      <button data-tab="proj">5. Project Management</button>
+      <button data-tab="fin">6. Financial Management</button>
+      <button data-tab="staff">7. Staff & Volunteers</button>
+      <button data-tab="rep">8. Reports (PDF & Excel)</button>
+      <button data-tab="cms">9. Website Content</button>
       <button id="admLogout" style="margin-top:auto">↩ Sign out</button>
     </aside>
     <div class="admin-main">
@@ -600,6 +615,78 @@ footer{padding-top:70px}
           <table><thead><tr><th>Name</th><th>Phone</th><th>Tehsil</th><th>Skills</th><th>Status</th><th>Date</th></tr></thead><tbody id="volBody"></tbody></table>
         </div>
       </div>
+      <div class="tab hidden" id="tab-ben">
+        <div class="mod-head"><h2>Beneficiary Management</h2><p>Families and individuals who receive approved support.</p></div>
+        <div class="notice">Beneficiary records are created only after an assistance request is approved. Needs a <code>beneficiaries</code> table.</div>
+        <div class="grid">
+          <div class="card"><h3>Beneficiary profiles</h3><p>Family details, tehsil, household size and contact.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Aid history</h3><p>Ration, medical and education support given to each beneficiary.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Duplicate check</h3><p>Flags the same phone number appearing in more than one request.</p><span class="badge-soon">Needs backend</span></div>
+        </div>
+      </div>
+
+      <div class="tab hidden" id="tab-don">
+        <div class="mod-head"><h2>Donor Management</h2><p>Donor profiles, pledges, donations and receipts.</p></div>
+        <div class="notice">No donation figures are shown until verified donation records are added. Needs a <code>donors</code> and <code>donations</code> table.</div>
+        <div class="grid">
+          <div class="card"><h3>Donor profiles</h3><p>Contact details and giving history for each donor.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Donations & receipts</h3><p>Record each donation and generate a receipt.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Pledges</h3><p>Track promised support and follow-up dates.</p><span class="badge-soon">Needs backend</span></div>
+        </div>
+      </div>
+
+      <div class="tab hidden" id="tab-proj">
+        <div class="mod-head"><h2>Project Management</h2><p>Welfare projects, their status, budget and timelines.</p></div>
+        <div class="notice">Projects are shown as planned until the team confirms they are active. Needs a <code>projects</code> table.</div>
+        <div class="grid">
+          <div class="card"><h3>Project list</h3><p>Planned, active and completed projects with tehsil and budget.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Milestones</h3><p>Timelines, tasks and responsible staff for each project.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Project reports</h3><p>Attach progress reports to each project.</p><span class="badge-soon">Needs backend</span></div>
+        </div>
+      </div>
+
+      <div class="tab hidden" id="tab-fin">
+        <div class="mod-head"><h2>Financial Management</h2><p>Income, expenses, budgets and audit trail.</p></div>
+        <div class="notice">Financial figures come only from verified ledger entries. Needs <code>ledger_entries</code> and an audit log.</div>
+        <div class="grid">
+          <div class="card"><h3>Income & expenses</h3><p>Every entry with date, category, receipt reference and approver.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Budget vs actual</h3><p>Compare planned budgets with real spending per project.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Audit trail</h3><p>Who changed what and when, for full accountability.</p><span class="badge-soon">Needs backend</span></div>
+        </div>
+      </div>
+
+      <div class="tab hidden" id="tab-staff">
+        <div class="mod-head"><h2>Staff & Volunteer Management</h2><p>Team roles, volunteer assignments and hours.</p></div>
+        <div class="notice">Team members are shown as placeholders until confirmed. Needs a <code>staff</code> table.</div>
+        <div class="grid">
+          <div class="card"><h3>Staff roles</h3><p>Founder, Chairperson, Coordinators and their contact details.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Volunteer assignments</h3><p>Assign approved volunteers to projects and tehsils.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Hours & attendance</h3><p>Log volunteer hours for reporting.</p><span class="badge-soon">Needs backend</span></div>
+        </div>
+      </div>
+
+      <div class="tab hidden" id="tab-rep">
+        <div class="mod-head"><h2>Reports (PDF & Excel)</h2><p>Export data for meetings, donors and audits.</p></div>
+        <div class="grid">
+          <div class="card"><h3>Volunteer applications</h3><p>Download all volunteer applications as a spreadsheet.</p>
+            <button class="btn btn-sm" data-export="volunteer_applications">⬇ Excel (CSV)</button></div>
+          <div class="card"><h3>Assistance requests</h3><p>Download all assistance requests as a spreadsheet.</p>
+            <button class="btn btn-sm" data-export="assistance_requests">⬇ Excel (CSV)</button></div>
+          <div class="card"><h3>PDF reports</h3><p>Formatted PDF reports for donors and audits.</p>
+            <button class="btn btn-ghost btn-sm" disabled>PDF coming soon</button></div>
+        </div>
+      </div>
+
+      <div class="tab hidden" id="tab-cms">
+        <div class="mod-head"><h2>Website Content Management</h2><p>Edit home page, About Us, programs, announcements and team.</p></div>
+        <div class="notice">Content edits are saved to Supabase and shown on the website after publishing. Needs a <code>site_content</code> table.</div>
+        <div class="grid">
+          <div class="card"><h3>Home page</h3><p>Hero text, mission, vision and featured programs.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>About Us & Team</h3><p>Story, values and team member details.</p><span class="badge-soon">Needs backend</span></div>
+          <div class="card"><h3>Announcements</h3><p>Publish news and updates on the home page.</p><span class="badge-soon">Needs backend</span></div>
+        </div>
+      </div>
+
       <div class="tab hidden" id="tab-req">
         <div class="table-box">
           <div class="table-head"><strong>Assistance requests</strong><div class="tools"><select data-statusfilter="reqBody"><option value="all">All statuses</option><option value="new">New</option><option value="in_review">In review</option><option value="closed">Closed</option></select><input type="search" placeholder="Search name, tehsil…" data-search="reqBody"><button class="btn btn-ghost btn-sm" data-export="assistance_requests">⬇ Export CSV</button></div></div>
@@ -926,7 +1013,7 @@ $('#admLogout').onclick = async () => { if(sb) await sb.auth.signOut(); showAdmi
 
 $$('[data-tab]').forEach(b => b.addEventListener('click', () => {
   $$('[data-tab]').forEach(x => x.classList.toggle('on', x === b));
-  ['dash','vol','req'].forEach(t => $('#tab-' + t).classList.toggle('hidden', b.dataset.tab !== t));
+  $$('.tab').forEach(t => t.classList.toggle('hidden', t.id !== 'tab-' + b.dataset.tab));
 }));
 /* Search + status filter work together; status dropdowns are ignored by the text search */
 function applyFilter(bodyId){
