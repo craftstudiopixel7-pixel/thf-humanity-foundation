@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THF – Tatheer Humanity Foundation</title>
+<meta name="description" content="THF – Tatheer Humanity Foundation. Serving Humanity, Building Hope. Proposed welfare initiative for Layyah District, Punjab, Pakistan.">
+<style>
+/* ===== Brand tokens ===== */
+:root{
+  --green:#0B4D3B; --green-dark:#063427; --white:#FFFFFF;
+  --gold:#C9A227; --charcoal:#2B2B2B; --light:#F5F7F4; --muted:#5A6360;
+  --radius:14px; --shadow:0 6px 24px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--charcoal);background:var(--white);line-height:1.6}
+body.ur{font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",Tahoma,serif}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+h1,h2,h3{line-height:1.25;color:var(--green-dark)}
+section{padding:70px 20px}
+.wrap{max-width:1100px;margin:0 auto}
+.center{text-align:center}
+.sec-title{font-size:2rem;margin-bottom:10px}
+.sec-sub{color:var(--muted);margin-bottom:34px;max-width:700px}
+.alt{background:var(--light)}
+.gold-line{width:60px;height:3px;background:var(--gold);margin:10px auto 18px;border-radius:2px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;border-top:3px solid var(--gold);transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.icon{font-size:2rem;margin-bottom:10px}
+.btn{display:inline-block;padding:12px 26px;border-radius:30px;border:2px solid var(--green);background:var(--green);color:var(--white);text-decoration:none;font-weight:600;cursor:pointer;font-size:1rem;transition:background .2s}
+.btn:hover{background:var(--green-dark)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--charcoal)}
+.btn-gold:hover{background:#b08d1f}
+.btn-outline{background:transparent;color:var(--white);border-color:var(--white)}
+.btn-outline:hover{background:var(--white);color:var(--green)}
+.btn-sm{padding:8px 16px;font-size:.9rem}
+.notice{background:#fff8e1;border-left:4px solid var(--gold);padding:14px 18px;border-radius:8px;margin:18px 0;font-size:.95rem}
+.placeholder{border:2px dashed var(--gold);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted);background:var(--white)}
+
+/* ===== Header / nav ===== */
+header{position:sticky;top:0;z-index:100;background:var(--green);color:var(--white);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:12px 20px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:700}
+.logo-ph{width:44px;height:44px;border-radius:50%;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;font-size:.6rem;color:var(--gold);text-align:center;flex-shrink:0}
+.menu{display:flex;gap:18px;list-style:none;align-items:center}
+.menu a{color:var(--white);text-decoration:none;font-size:.95rem;opacity:.9}
+.menu a:hover{color:var(--gold);opacity:1}
+.nav-tools{display:flex;gap:10px;align-items:center}
+.lang-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:.85rem}
+.burger{display:none;background:none;border:0;color:var(--white);font-size:1.6rem;cursor:pointer}
+@media(max-width:900px){
+  .burger{display:block}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--green-dark);flex-direction:column;padding:14px 20px;gap:12px}
+  .menu.open{display:flex}
+}
+
+/* ===== Hero ===== */
+.hero{background:linear-gradient(135deg,rgba(6,52,39,.93),rgba(11,77,59,.85)),repeating-linear-gradient(45deg,#0B4D3B 0 20px,#0d5a45 20px 40px);color:var(--white);text-align:center;padding:90px 20px}
+.hero h1{color:var(--white);font-size:2.6rem;margin-bottom:14px}
+.hero .tag{color:var(--gold);font-size:1.2rem;letter-spacing:.5px;margin-bottom:18px}
+.hero p{max-width:680px;margin:0 auto 28px;opacity:.95}
+.hero-logo{margin:0 auto 22px;width:120px;height:120px;border-radius:50%;background:var(--white);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:.8rem;text-align:center;padding:10px}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ===== Views (public pages / account / admin) ===== */
+.view{display:none}
+.view.active{display:block}
+.page-hero{background:var(--green);color:var(--white);padding:50px 20px;text-align:center}
+.page-hero h2{color:var(--white);font-size:2rem}
+
+/* ===== Forms ===== */
+form{display:grid;gap:16px;max-width:640px;margin:0 auto}
+label{font-weight:600;font-size:.95rem;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #c8d0cc;border-radius:8px;font:inherit;background:var(--white)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);border-color:var(--green)}
+.err{color:#b00020;font-size:.85rem;min-height:1em}
+.msg{padding:12px 16px;border-radius:8px;display:none}
+.msg.ok{background:#e6f4ea;color:#1e5b2e;display:block}
+.msg.bad{background:#fdecea;color:#8a1c1c;display:block}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.consent input{width:auto;margin-top:4px}
+
+/* ===== Coverage ===== */
+.tehsils{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.tehsil{background:var(--white);border:2px solid var(--green);color:var(--green);border-radius:30px;padding:10px 20px;font-weight:600}
+.legend span{display:inline-block;margin:6px 10px;font-size:.9rem}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+/* ===== Tables / empty states ===== */
+.empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed #b9c4bf;border-radius:var(--radius)}
+.status{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.8rem;background:#eef2f0;color:var(--muted)}
+
+/* ===== Admin (static shell only) ===== */
+.admin-wrap{display:grid;grid-template-columns:220px 1fr;min-height:70vh}
+.admin-nav{background:var(--green-dark);color:var(--white);padding:20px}
+.admin-nav a{display:block;color:var(--white);padding:8px 0;text-decoration:none;opacity:.9}
+.admin-main{padding:30px}
+@media(max-width:700px){.admin-wrap{grid-template-columns:1fr}}
+
+/* ===== Footer ===== */
+footer{background:var(--green-dark);color:var(--white);padding:50px 20px 20px}
+.foot-grid{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-width:1100px;margin:0 auto}
+footer h4{color:var(--gold);margin-bottom:12px}
+footer a{color:var(--white);text-decoration:none;display:block;opacity:.85;margin-bottom:6px}
+footer a:hover{color:var(--gold)}
+.copy{text-align:center;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:.85rem;opacity:.8}
+
+/* ===== Back to top / animation ===== */
+#topBtn{position:fixed;bottom:22px;right:22px;background:var(--gold);color:var(--charcoal);border:0;border-radius:50%;width:46px;height:46px;font-size:1.2rem;cursor:pointer;display:none;box-shadow:var(--shadow);z-index:90}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.fade{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER / NAVIGATION ================= -->
+<header>
+  <div class="nav">
+    <a class="brand" href="#home" data-nav="home">
+      <!-- LOGO PLACEHOLDER: replace this div with <img src="your-logo.png" alt="THF logo" height="44"> -->
+      <div class="logo-ph">THF LOGO</div>
+      <span>THF – Tatheer Humanity Foundation</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="#home" data-nav="home">Home</a></li>
+      <li><a href="#about" data-nav="about">About Us</a></li>
+      <li><a href="#programs" data-nav="programs">Our Programs</a></li>
+      <li><a href="#coverage" data-nav="coverage">Our Coverage</a></li>
+      <li><a href="#team" data-nav="team">Our Team</a></li>
+      <li><a href="#join" data-nav="join">Join Us</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+      <li><a href="#account" data-nav="account">User Login</a></li>
+      <li><button class="lang-btn" id="langBtn" aria-label="Switch language">اردو</button></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<div class="view" id="view-home">
+  <section class="hero">
+    <div class="hero-logo">THF LOGO</div>
+    <h1 data-i18n="heroTitle">Together, We Can Make a Difference.</h1>
+    <div class="tag" data-i18n="tagline">Serving Humanity, Building Hope.</div>
+    <p data-i18n="heroText">Working towards a better future by supporting vulnerable families and communities across Layyah District.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#join" data-nav="join" data-i18n="ctaJoin">Join Our Mission</a>
+      <a class="btn btn-outline" href="#about" data-nav="about" data-i18n="ctaLearn">Learn About Us</a>
+    </div>
+  </section>
+
+  <section class="fade">
+    <div class="wrap center">
+      <h2 class="sec-title" data-i18n="introTitle">Who We Are</h2><div class="gold-line"></div>
+      <p class="sec-sub" style="margin:0 auto" data-i18n="introText">THF – Tatheer Humanity Foundation is a proposed welfare initiative based in Layyah District, Punjab, Pakistan. We aim to stand beside families in need with dignity, honesty, and compassion.</p>
+    </div>
+  </section>
+
+  <section class="alt fade">
+    <div class="wrap grid">
+      <div class="card"><div class="icon">🎯</div><h3 data-i18n="missionT">Our Mission</h3><p data-i18n="missionX">To support vulnerable families through humanitarian assistance, education, and healthcare access.</p></div>
+      <div class="card"><div class="icon">🌱</div><h3 data-i18n="visionT">Our Vision</h3><p data-i18n="visionX">A compassionate Layyah where every family can live with dignity and hope.</p></div>
+    </div>
+  </section>
+
+  <section class="fade">
+    <div class="wrap">
+      <h2 class="sec-title center" data-i18n="progTitle">Featured Welfare Programs</h2><div class="gold-line"></div>
+      <p class="center" style="margin-bottom:26px"><a href="#programs" data-nav="programs" data-i18n="seeAll">See all programs →</a></p>
+      <div class="grid">
+        <div class="card"><div class="icon">🍚</div><h3 data-i18n="p1T">Food &amp; Ration Support</h3></div>
+        <div class="card"><div class="icon">🩺</div><h3 data-i18n="p2T">Medical Assistance</h3></div>
+        <div class="card"><div class="icon">📚</div><h3 data-i18n="p3T">Education Support</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt fade">
+    <div class="wrap center">
+      <h2 class="sec-title" data-i18n="volTitle">Become a Volunteer</h2><div class="gold-line"></div>
+      <p class="sec-sub" style="margin:0 auto 24px" data-i18n="volText">If you want to serve your community, we would welcome your help once THF's volunteer programs are confirmed.</p>
+      <a class="btn" href="#join" data-nav="join" data-i18n="ctaJoin2">Apply to Volunteer</a>
+    </div>
+  </section>
+
+  <section class="fade">
+    <div class="wrap center">
+      <h2 class="sec-title" data-i18n="updTitle">Latest Updates</h2><div class="gold-line"></div>
+      <div class="empty" data-i18n="updEmpty">No updates have been published yet. Announcements will appear here when available.</div>
+    </div>
+  </section>
+
+  <section class="alt fade">
+    <div class="wrap center">
+      <h2 class="sec-title" data-i18n="ctaContactT">Get in Touch</h2><div class="gold-line"></div>
+      <a class="btn" href="#contact" data-nav="contact" data-i18n="ctaContact">Contact Us</a>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="view-about">
+  <div class="page-hero"><h2 data-i18n="aboutH">About Us</h2></div>
+  <section>
+    <div class="wrap">
+      <div class="notice" data-i18n="notReg">THF is currently a proposed welfare initiative. It is not yet registered as a legal entity and is not yet operational.</div>
+      <h3>Who We Are</h3><p style="margin:8px 0 22px">THF – Tatheer Humanity Foundation is a proposed welfare initiative for Layyah District, Punjab, Pakistan. [Placeholder: add confirmed background here.]</p>
+      <h3>Our Story</h3><p style="margin:8px 0 22px">[Placeholder: add the founding story once confirmed.]</p>
+      <h3>Our Purpose</h3><p style="margin:8px 0 22px">[Placeholder: purpose statement.]</p>
+      <h3>Our Mission &amp; Vision</h3><p style="margin:8px 0 22px">Mission and vision statements are shown on the home page and can be edited in the admin panel.</p>
+      <h3>Our Core Values</h3>
+      <div class="grid" style="margin-top:16px">
+        <div class="card">Humanity</div><div class="card">Honesty</div><div class="card">Transparency</div>
+        <div class="card">Equality</div><div class="card">Compassion</div><div class="card">Responsibility</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PROGRAMS ================= -->
+<div class="view" id="view-programs">
+  <div class="page-hero"><h2 data-i18n="progH">Our Welfare Programs</h2></div>
+  <section>
+    <div class="wrap">
+      <div class="notice">These are planned program areas. None is currently running unless stated otherwise.</div>
+      <div class="grid">
+        <div class="card"><div class="icon">🍚</div><h3>Food &amp; Ration Support</h3><p>Planned food and ration support for vulnerable families.</p><br><button class="btn btn-sm" onclick="alert('Program details will be added when confirmed.')">Learn More</button></div>
+        <div class="card"><div class="icon">🩺</div><h3>Medical Assistance</h3><p>Planned help with access to basic healthcare.</p><br><button class="btn btn-sm" onclick="alert('Program details will be added when confirmed.')">Learn More</button></div>
+        <div class="card"><div class="icon">📚</div><h3>Education Support</h3><p>Planned support for school access and learning materials.</p><br><button class="btn btn-sm" onclick="alert('Program details will be added when confirmed.')">Learn More</button></div>
+        <div class="card"><div class="icon">💧</div><h3>Clean Drinking Water</h3><p>Planned initiatives for safe drinking water access.</p><br><button class="btn btn-sm" onclick="alert('Program details will be added when confirmed.')">Learn More</button></div>
+        <div class="card"><div class="icon">🤝</div><h3>Orphan &amp; Widow Support</h3><p>Planned support for orphans and widows.</p><br><button class="btn btn-sm" onclick="alert('Program details will be added when confirmed.')">Learn More</button></div>
+        <div class="card"><div class="icon">⛑️</div><h3>Emergency Relief</h3><p>Planned emergency response during crises.</p><br><button class="btn btn-sm" onclick="alert('Program details will be added when confirmed.')">Learn More</button></div>
+        <div class="card"><div class="icon">🛠️</div><h3>Skills &amp; Employment Support</h3><p>Planned skills training and employment support.</p><br><button class="btn btn-sm" onclick="alert('Program details will be added when confirmed.')">Learn More</button></div>
+      </div>
+      <p style="margin-top:30px" class="center"><a class="btn btn-gold" href="#request" data-nav="request">Request Help</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= COVERAGE ================= -->
+<div class="view" id="view-coverage">
+  <div class="page-hero"><h2 data-i18n="covH">Our Coverage Area</h2></div>
+  <section>
+    <div class="wrap center">
+      <div class="notice" style="text-align:left">Planned coverage: the entire Layyah District. Active operations: none yet.</div>
+      <div class="placeholder" style="margin:20px 0">[Illustrative map placeholder: replace with the Layyah District map image]</div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--gold)"></i>Planned coverage</span>
+        <span><i class="dot" style="background:#9aa5a0"></i>Active operations (none yet)</span>
+      </div>
+      <div class="tehsils">
+        <div class="tehsil">Tehsil Layyah</div>
+        <div class="tehsil">Tehsil Karor Lal Esan</div>
+        <div class="tehsil">Tehsil Choubara</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= TEAM ================= -->
+<div class="view" id="view-team">
+  <div class="page-hero"><h2 data-i18n="teamH">Our Team</h2></div>
+  <section>
+    <div class="wrap">
+      <div class="notice">Team members will be introduced once confirmed. The roles below are placeholders.</div>
+      <div class="grid">
+        <div class="card"><div class="placeholder" style="padding:20px;margin-bottom:14px">Photo</div><h3>Founder</h3><p>[Name to be confirmed]</p></div>
+        <div class="card"><div class="placeholder" style="padding:20px;margin-bottom:14px">Photo</div><h3>Chairperson</h3><p>[Name to be confirmed]</p></div>
+        <div class="card"><div class="placeholder" style="padding:20px;margin-bottom:14px">Photo</div><h3>General Secretary</h3><p>[Name to be confirmed]</p></div>
+        <div class="card"><div class="placeholder" style="padding:20px;margin-bottom:14px">Photo</div><h3>Finance Coordinator</h3><p>[Name to be confirmed]</p></div>
+        <div class="card"><div class="placeholder" style="padding:20px;margin-bottom:14px">Photo</div><h3>Volunteer Coordinator</h3><p>[Name to be confirmed]</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= JOIN / VOLUNTEER ================= -->
+<div class="view" id="view-join">
+  <div class="page-hero"><h2 data-i18n="joinH">Join Our Team – Volunteer Registration</h2></div>
+  <section>
+    <div class="wrap">
+      <div class="notice">Submissions are not yet connected to a server. This form checks your entries only. Nothing is stored or sent.</div>
+      <form id="volForm" novalidate>
+        <div><label for="vName">Full Name *</label><input id="vName" required><div class="err"></div></div>
+        <div><label for="vPhone">Mobile Number *</label><input id="vPhone" type="tel" placeholder="03XX-XXXXXXX" required><div class="err"></div></div>
+        <div><label for="vEmail">Email Address</label><input id="vEmail" type="email"><div class="err"></div></div>
+        <div><label for="vCity">City / Tehsil *</label>
+          <select id="vCity" required><option value="">Select</option><option>Tehsil Layyah</option><option>Tehsil Karor Lal Esan</option><option>Tehsil Choubara</option><option>Other</option></select><div class="err"></div></div>
+        <div><label for="vSkills">Skills *</label><input id="vSkills" required><div class="err"></div></div>
+        <div><label for="vAvail">Availability *</label><input id="vAvail" placeholder="e.g. weekends, evenings" required><div class="err"></div></div>
+        <div><label for="vWhy">Why do you want to join THF? *</label><textarea id="vWhy" rows="4" required></textarea><div class="err"></div></div>
+        <button class="btn" type="submit">Submit Application</button>
+        <div class="msg" id="volMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= REQUEST HELP ================= -->
+<div class="view" id="view-request">
+  <div class="page-hero"><h2>Request Help</h2></div>
+  <section>
+    <div class="wrap">
+      <div class="notice">Submitting a request does not guarantee assistance. Requests are reviewed against available resources and eligibility. This form is not yet connected to a server.</div>
+      <form id="reqForm" novalidate>
+        <div><label for="rName">Applicant Name *</label><input id="rName" required><div class="err"></div></div>
+        <div><label for="rPhone">Contact Number *</label><input id="rPhone" type="tel" required><div class="err"></div></div>
+        <div><label for="rTehsil">Tehsil *</label>
+          <select id="rTehsil" required><option value="">Select</option><option>Tehsil Layyah</option><option>Tehsil Karor Lal Esan</option><option>Tehsil Choubara</option></select><div class="err"></div></div>
+        <div><label for="rType">Type of Assistance *</label>
+          <select id="rType" required><option value="">Select</option><option>Food Assistance</option><option>Medical Assistance</option><option>Education Assistance</option><option>Financial Hardship</option><option>Other</option></select><div class="err"></div></div>
+        <div><label for="rDesc">Brief Description *</label><textarea id="rDesc" rows="4" required></textarea><div class="err"></div></div>
+        <div><label>Supporting Documents</label><input type="text" disabled placeholder="Upload will be available after backend integration"></div>
+        <div class="consent"><input type="checkbox" id="rConsent" required><label for="rConsent" style="font-weight:400">I consent to THF using my information to review this request. Please do not send sensitive documents through this form. *</label></div>
+        <div class="err" id="consentErr"></div>
+        <button class="btn" type="submit">Submit Request</button>
+        <div class="msg" id="reqMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= TRANSPARENCY ================= -->
+<div class="view" id="view-transparency">
+  <div class="page-hero"><h2>Transparency &amp; Reports</h2></div>
+  <section>
+    <div class="wrap">
+      <div class="grid">
+        <div class="card"><h3>Financial Reports</h3><div class="empty">Reports will be published here when available.</div></div>
+        <div class="card"><h3>Activity Reports</h3><div class="empty">Reports will be published here when available.</div></div>
+        <div class="card"><h3>Welfare Project Reports</h3><div class="empty">Reports will be published here when available.</div></div>
+        <div class="card"><h3>Annual Reports</h3><div class="empty">Reports will be published here when available.</div></div>
+        <div class="card"><h3>Policies</h3><div class="empty">Policies will be published here when available.</div></div>
+        <div class="card"><h3>Accountability</h3><p>THF commits to publishing verified information only.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="view" id="view-contact">
+  <div class="page-hero"><h2 data-i18n="conH">Contact Us</h2></div>
+  <section>
+    <div class="wrap grid" style="grid-template-columns:1fr 1fr;align-items:start">
+      <div>
+        <h3>Contact Details</h3>
+        <p style="margin:12px 0">Email: [to be added]</p>
+        <p style="margin:12px 0">Phone: [to be added]</p>
+        <p style="margin:12px 0">Office address: [to be added]</p>
+        <p style="margin:12px 0">Social media: [links to be added]</p>
+        <p style="margin:12px 0">District coverage: Layyah District (planned)</p>
+      </div>
+      <form id="conForm" novalidate>
+        <div><label for="cName">Name *</label><input id="cName" required><div class="err"></div></div>
+        <div><label for="cEmail">Email *</label><input id="cEmail" type="email" required><div class="err"></div></div>
+        <div><label for="cMsg">Message *</label><textarea id="cMsg" rows="4" required></textarea><div class="err"></div></div>
+        <button class="btn" type="submit">Send Message</button>
+        <div class="msg" id="conMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= USER ACCOUNT (separate area; UI only) ================= -->
+<div class="view" id="view-account">
+  <div class="page-hero"><h2>User Account</h2></div>
+  <section>
+    <div class="wrap" style="max-width:520px">
+      <div class="notice">Accounts are not yet active. This is interface preview only. Authentication will use Supabase once configured.</div>
+      <h3 style="margin-bottom:12px">Login</h3>
+      <form onsubmit="event.preventDefault();document.getElementById('accMsg').className='msg bad';document.getElementById('accMsg').textContent='Login is not available until the backend is connected.';">
+        <div><label for="lEmail">Email</label><input id="lEmail" type="email"></div>
+        <div><label for="lPass">Password</label><input id="lPass" type="password"></div>
+        <button class="btn" type="submit">Log In</button>
+        <div class="msg" id="accMsg"></div>
+      </form>
+      <p style="margin-top:14px">New here? Registration UI will appear here once the backend is connected.</p>
+      <h3 style="margin:30px 0 12px">Dashboard preview</h3>
+      <div class="grid">
+        <div class="card"><h3>Profile</h3><div class="empty">Not available</div></div>
+        <div class="card"><h3>Volunteer application</h3><span class="status">No application</span></div>
+        <div class="card"><h3>Assistance request</h3><span class="status">No request</span></div>
+        <div class="card"><h3>Settings &amp; Logout</h3><span class="status">Not available</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ADMIN (separate shell; NOT secure) ================= -->
+<div class="view" id="view-admin">
+  <div class="admin-wrap">
+    <aside class="admin-nav">
+      <h3 style="color:var(--gold);margin-bottom:14px">THF Admin</h3>
+      <a href="#admin">Dashboard</a><a href="#admin">Volunteers</a><a href="#admin">Assistance</a>
+      <a href="#admin">Users</a><a href="#admin">Content</a><a href="#admin">Reports</a><a href="#admin">Settings</a>
+    </aside>
+    <div class="admin-main">
+      <div class="notice"><strong>Admin access is not active.</strong> A static page cannot enforce security. Admin login, roles and data must be enforced by a backend (Supabase Auth with Row Level Security) before this panel is used. No password is stored in this file.</div>
+      <div class="grid">
+        <div class="card"><h3>Total users</h3><div class="empty">Not connected</div></div>
+        <div class="card"><h3>Volunteer applications</h3><div class="empty">Not connected</div></div>
+        <div class="card"><h3>Assistance requests</h3><div class="empty">Not connected</div></div>
+        <div class="card"><h3>Pending applications</h3><div class="empty">Not connected</div></div>
+      </div>
+      <h3 style="margin:26px 0 10px">Modules (interface placeholders)</h3>
+      <p>Volunteer and assistance review with approve/reject and search · User management · Content editing (home, about, programs, announcements, team) · Report uploads · Organization, logo and contact settings.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="logo-ph" style="margin-bottom:10px">THF LOGO</div>
+      <h4>THF – Tatheer Humanity Foundation</h4>
+      <p>Serving Humanity, Building Hope.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#home" data-nav="home">Home</a><a href="#about" data-nav="about">About Us</a>
+      <a href="#coverage" data-nav="coverage">Our Coverage</a><a href="#team" data-nav="team">Our Team</a>
+      <a href="#transparency" data-nav="transparency">Transparency</a>
+    </div>
+    <div>
+      <h4>Welfare Programs</h4>
+      <a href="#programs" data-nav="programs">Food &amp; Ration Support</a>
+      <a href="#programs" data-nav="programs">Medical Assistance</a>
+      <a href="#programs" data-nav="programs">Education Support</a>
+      <a href="#programs" data-nav="programs">Clean Drinking Water</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Email: [to be added]</p><p>Phone: [to be added]</p>
+      <h4 style="margin-top:14px">Social</h4>
+      <p>[Social links to be added]</p>
+      <a href="#account" data-nav="account">User Login</a>
+      <a href="#admin" data-nav="admin">Admin</a>
+    </div>
+  </div>
+  <div class="copy">© 2026 THF – Tatheer Humanity Foundation. All rights reserved.</div>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+/* ---------- Routing: hash decides which view shows ---------- */
+const views = ['home','about','programs','coverage','team','join','request','transparency','contact','account','admin'];
+function route(){
+  let h = (location.hash || '#home').slice(1);
+  if(!views.includes(h)) h = 'home';
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById('view-' + h);
+  if(target) target.classList.add('active');
+  document.getElementById('menu').classList.remove('open');
+  document.getElementById('burger').setAttribute('aria-expanded','false');
+  window.scrollTo({top:0,behavior:'instant'});
+  setTimeout(observe, 50);
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- Mobile menu ---------- */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const m = document.getElementById('menu');
+  const open = m.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+
+/* ---------- Language (English default, Urdu RTL) ---------- */
+const T = {
+  en:{heroTitle:'Together, We Can Make a Difference.',tagline:'Serving Humanity, Building Hope.',
+      heroText:'Working towards a better future by supporting vulnerable families and communities across Layyah District.',
+      ctaJoin:'Join Our Mission',ctaLearn:'Learn About Us',ctaJoin2:'Apply to Volunteer',ctaContact:'Contact Us',ctaContactT:'Get in Touch',
+      introTitle:'Who We Are',missionT:'Our Mission',visionT:'Our Vision',progTitle:'Featured Welfare Programs',seeAll:'See all programs →',
+      volTitle:'Become a Volunteer',updTitle:'Latest Updates',conH:'Contact Us'},
+  ur:{heroTitle:'مل کر ہم فرق لا سکتے ہیں۔',tagline:'انسانیت کی خدمت، امید کی تعمیر۔',
+      heroText:'ضلع لیہ کے کمزور خاندانوں اور کمیونٹیز کی مدد کے ذریعے بہتر مستقبل کی جانب کام۔',
+      ctaJoin:'ہمارے مشن میں شامل ہوں',ctaLearn:'ہمارے بارے میں جانیں',ctaJoin2:'رضاکار کے طور پر درخواست دیں',ctaContact:'رابطہ کریں',ctaContactT:'رابطے میں رہیں',
+      introTitle:'ہم کون ہیں',missionT:'ہمارا مشن',visionT:'ہمارا وژن',progTitle:'نمایاں فلاحی پروگرام',seeAll:'تمام پروگرام دیکھیں ←',
+      volTitle:'رضاکار بنیں',updTitle:'تازہ ترین خبریں',conH:'رابطہ کریں'}
+};
+let lang = 'en';
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l === 'ur' ? 'ur' : 'en';
+  document.documentElement.dir = l === 'ur' ? 'rtl' : 'ltr';
+  document.body.classList.toggle('ur', l === 'ur');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if(T[l][k]) el.textContent = T[l][k];
+  });
+  document.getElementById('langBtn').textContent = l === 'ur' ? 'English' : 'اردو';
+}
+document.getElementById('langBtn').addEventListener('click', () => setLang(lang === 'en' ? 'ur' : 'en'));
+
+/* ---------- Validation helpers ---------- */
+function fieldErr(input, msg){
+  const e = input.parentElement.querySelector('.err');
+  if(e) e.textContent = msg || '';
+  return !msg;
+}
+function validateForm(form){
+  let ok = true;
+  form.querySelectorAll('input[required],select[required],textarea[required]').forEach(el => {
+    let msg = '';
+    if(!el.value.trim()) msg = 'This field is required.';
+    else if(el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) msg = 'Enter a valid email.';
+    else if(el.type === 'tel' && !/^[0-9+\-\s]{10,16}$/.test(el.value)) msg = 'Enter a valid phone number.';
+    if(!fieldErr(el, msg)) ok = false;
+  });
+  return ok;
+}
+function showMsg(id, ok, text){
+  const m = document.getElementById(id);
+  m.className = 'msg ' + (ok ? 'ok' : 'bad');
+  m.textContent = text;
+}
+
+/* ---------- Forms (no backend: validation only, nothing transmitted) ---------- */
+document.getElementById('volForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if(validateForm(e.target)){
+    e.target.reset();
+    showMsg('volMsg', true, 'Thank you. Your entries passed validation. Submission will be enabled once the backend is connected.');
+  } else showMsg('volMsg', false, 'Please correct the highlighted fields.');
+});
+document.getElementById('reqForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const consent = document.getElementById('rConsent');
+  const cOk = consent.checked;
+  document.getElementById('consentErr').textContent = cOk ? '' : 'Consent is required.';
+  if(validateForm(e.target) && cOk){
+    e.target.reset();
+    showMsg('reqMsg', true, 'Your request was checked. It is not yet sent. Submitting does not guarantee assistance.');
+  } else showMsg('reqMsg', false, 'Please correct the highlighted fields.');
+});
+document.getElementById('conForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if(validateForm(e.target)){
+    e.target.reset();
+    showMsg('conMsg', true, 'Thank you. Messaging will be enabled once the backend is connected.');
+  } else showMsg('conMsg', false, 'Please correct the highlighted fields.');
+});
+
+/* ---------- Back to top ---------- */
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', () => { topBtn.style.display = window.scrollY > 400 ? 'block' : 'none'; });
+topBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ---------- Light fade-in on scroll ---------- */
+let io = null;
+function observe(){
+  if(!('IntersectionObserver' in window)) return;
+  if(io) io.disconnect();
+  io = new IntersectionObserver(entries => entries.forEach(en => { if(en.isIntersecting) en.target.classList.add('in'); }), {threshold:.12});
+  document.querySelectorAll('.view.active .fade').forEach(el => io.observe(el));
+}
+
+/* ---------- Init ---------- */
+route();
+setLang('en');
+</script>
+</body>
+</html>
