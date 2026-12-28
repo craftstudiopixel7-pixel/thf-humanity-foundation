@@ -195,6 +195,35 @@ footer p{opacity:.85;margin-bottom:6px;font-size:.93rem}
 #topBtn:hover{transform:translateY(-3px)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+/* ===== PRO POLISH OVERRIDES ===== */
+body{background:#fff}
+header{background:linear-gradient(90deg,#063427 0%,#0B4D3B 60%,#0f5d48 100%);border-bottom:1px solid rgba(230,199,90,.35);backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav{padding:10px 24px}
+.menu a{font-weight:600;letter-spacing:.2px;position:relative;background:transparent}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--gold-light);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+.menu a.active{background:transparent;color:var(--gold-light)}
+.lang-btn{background:rgba(201,162,39,.12);font-weight:600}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+.hero p{font-size:1.12rem}
+.hero .tag{font-size:1.4rem}
+.btn{letter-spacing:.2px;box-shadow:0 10px 22px rgba(11,77,59,.18)}
+.btn-gold{box-shadow:0 10px 26px rgba(201,162,39,.35)}
+.eyebrow{background:rgba(201,162,39,.12);padding:6px 14px;border-radius:30px;color:#8A6A10;letter-spacing:2.5px;font-size:.72rem}
+.sec-title{font-size:clamp(2rem,4vw,2.9rem);letter-spacing:-.3px}
+section{padding:96px 20px}
+.alt{background:linear-gradient(180deg,#f4f8f6,#fff)}
+.card{border-radius:22px;padding:34px 30px;background:linear-gradient(180deg,#fff,#fbfdfc);border:1px solid rgba(11,77,59,.08)}
+.card h3{font-size:1.4rem}
+.placeholder{border-radius:20px;background:repeating-linear-gradient(45deg,#fbfcfb 0 14px,#f4f7f5 14px 28px)}
+.notice{border-radius:14px;box-shadow:0 6px 18px rgba(201,162,39,.12)}
+.form-card{border-radius:24px;padding:44px}
+input,select,textarea{border-radius:12px}
+.tehsil{border-radius:40px}
+.page-hero{padding:84px 20px 76px;background:radial-gradient(900px 400px at 85% 0%,rgba(201,162,39,.22),transparent 60%),linear-gradient(135deg,var(--green-deep),var(--green))}
+.page-hero h2{font-size:clamp(2.2rem,4vw,3.2rem)}
+footer{padding-top:70px}
 </style>
 </head>
 <body>
@@ -248,7 +277,7 @@ footer p{opacity:.85;margin-bottom:6px;font-size:.93rem}
 
   <section class="reveal-group">
     <div class="wrap center reveal">
-      <span class="eyebrow">Who We Are</span>
+      <span class="eyebrow">About THF</span>
       <h2 class="sec-title" data-i18n="introTitle">Who We Are</h2><div class="gold-line"></div>
       <p class="sec-sub" data-i18n="introText">THF – Tatheer Humanity Foundation is a proposed welfare initiative based in Layyah District, Punjab, Pakistan. We aim to stand beside families in need with dignity, honesty, and compassion.</p>
     </div>
@@ -256,8 +285,8 @@ footer p{opacity:.85;margin-bottom:6px;font-size:.93rem}
 
   <section class="alt">
     <div class="wrap grid">
-      <div class="card tilt reveal"><div class="icon-badge">🎯</div><h3 data-i18n="missionT">Our Mission</h3><p data-i18n="missionX">To support vulnerable families through humanitarian assistance, education, and healthcare access.</p></div>
-      <div class="card tilt reveal"><div class="icon-badge">🌱</div><h3 data-i18n="visionT">Our Vision</h3><p data-i18n="visionX">A compassionate Layyah where every family can live with dignity and hope.</p></div>
+      <div class="card tilt reveal"><div class="icon-badge"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="url(#gRed)"/><circle cx="32" cy="32" r="16" fill="url(#gWhite)"/><circle cx="32" cy="32" r="7" fill="url(#gRed)"/></svg></div><h3 data-i18n="missionT">Our Mission</h3><p data-i18n="missionX">To support vulnerable families through humanitarian assistance, education, and healthcare access.</p></div>
+      <div class="card tilt reveal"><div class="icon-badge"><svg viewBox="0 0 64 64"><path d="M32 58V30" stroke="#0B4D3B" stroke-width="4" stroke-linecap="round"/><path d="M32 32C32 18 22 10 8 12c0 14 10 22 24 20z" fill="url(#gGreen)"/><path d="M32 28c0-12 10-20 24-18 0 14-10 20-24 18z" fill="url(#gGold)"/></svg></div><h3 data-i18n="visionT">Our Vision</h3><p data-i18n="visionX">A compassionate Layyah where every family can live with dignity and hope.</p></div>
     </div>
   </section>
 
